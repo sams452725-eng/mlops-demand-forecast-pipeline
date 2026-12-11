@@ -1,0 +1,27 @@
+data:
+  dataset: ddarung          # ddarung | bike
+  raw_path: data/raw/train.csv
+  processed_dir: data/processed
+  target: count
+  test_size: 0.2
+  random_state: 42
+
+preprocess:
+  imputer: knn              # knn | iterative | median
+  knn_neighbors: 5
+  iqr_factor: 1.5
+  log_target: true
+
+train:
+  models: [xgboost, lightgbm, catboost, dnn]
+  n_splits: 5
+  optuna_trials: 30
+  stacking: true
+
+registry:
+  model_name: bike-demand-forecaster
+  metric: rmse
+  promotion_threshold: 0.02  # 기존 champion 대비 RMSE 2% 이상 개선 시 승격
+
+monitoring:
+  drift_share_threshold: 0.3

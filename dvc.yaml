@@ -1,0 +1,44 @@
+stages:
+  validate:
+    cmd: python -m demand_forecast.data.validate --params params.yaml
+    deps:
+      - src/demand_forecast/data
+      - data/raw/train.csv
+    params:
+      - data
+    outs:
+      - reports/validation.json:
+          cache: false
+
+  preprocess:
+    cmd: python -m demand_forecast.features.store --params params.yaml
+    deps:
+      - src/demand_forecast/features
+      - data/raw/train.csv
+      - reports/validation.json
+    params:
+      - data
+      - preprocess
+    outs:
+      - data/processed
+
+  train:
+    cmd: python -m demand_forecast.training.train --params params.yaml
+    deps:
+      - src/demand_forecast/training
+      - data/processed
+    params:
+      - train
+    metrics:
+      - reports/metrics.json:
+          cache: false
+
+  register:
+    cmd: python -m demand_forecast.registry.register --params params.yaml
+    deps:
+      - reports/metrics.json
+    params:
+      - registry
+    outs:
+      - reports/model_card.md:
+          cache: false

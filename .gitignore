@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.pytest_cache/
+.ruff_cache/
+mlruns/
+mlartifacts/
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+reports/*
+!reports/.gitkeep
+models/
+*.parquet
+*.keras
+/dvc.lock
